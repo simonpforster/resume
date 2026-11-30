@@ -1,0 +1,2 @@
+MD013: false # line length — CV lines are naturally long
+MD034: false # bare URLs — contact info is intentionally bare

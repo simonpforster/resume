@@ -1,0 +1,52 @@
+---
+name: Release CV
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: docker://pandoc/latex:3.8
+        with:
+          args: >-
+            simon-forster-cv.md
+            -o simon-forster-cv.pdf
+            -V geometry:margin=2cm
+            -V pagestyle=empty
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          BASE="v$(date -u +%Y.%m.%d)"
+          TAG="$BASE"
+          SUFFIX=0
+
+          git fetch --tags
+
+          while git tag -l "$TAG" | grep -q .; do
+            SUFFIX=$((SUFFIX + 1))
+            TAG="${BASE}.${SUFFIX}"
+          done
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Selected tag: $TAG"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.tag.outputs.tag }}" \
+            simon-forster-cv.pdf \
+            --title "CV ${{ steps.tag.outputs.tag }}" \
+            --notes "Automated release of Simon Forster's CV." \
+            --latest
