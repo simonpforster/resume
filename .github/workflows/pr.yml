@@ -24,9 +24,6 @@ jobs:
           pip install --quiet yamllint
           yamllint --strict .github/workflows/
 
-      - name: Shell lint
-        run: shellcheck cv.sh
-
       - name: Link check
         uses: lycheeverse/lychee-action@v2
         with:

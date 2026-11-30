@@ -3,9 +3,10 @@
 ## Usage
 
 ```sh
-./cv.sh lint    # Run all linters
-./cv.sh build   # Build the PDF
-./cv.sh all     # Lint then build
+make lint    # Run all linters
+make build   # Build the PDF (only if source changed)
+make all     # Lint then build
+make clean   # Remove generated PDF
 ```
 
-**Dependencies:** pandoc, markdownlint-cli2, yamllint, shellcheck, lychee
+**Dependencies:** pandoc, markdownlint-cli2, yamllint, lychee
