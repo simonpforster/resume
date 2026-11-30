@@ -1,0 +1,6 @@
+extends: default
+
+rules:
+  line-length: false # workflow files contain inline scripts
+  truthy:
+    check-keys: false # "on:" in GitHub Actions triggers a false positive

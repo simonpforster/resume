@@ -9,6 +9,30 @@ permissions:
   pull-requests: write
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+
+      - name: YAML lint
+        run: |
+          pip install --quiet yamllint
+          yamllint --strict .github/workflows/
+
+      - name: Shell lint
+        run: shellcheck convert.sh
+
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: "simon-forster-cv.md"
+          fail: true
+
   build:
     runs-on: ubuntu-latest
     steps:
