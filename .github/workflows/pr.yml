@@ -25,7 +25,7 @@ jobs:
           yamllint --strict .github/workflows/
 
       - name: Shell lint
-        run: shellcheck convert.sh
+        run: shellcheck cv.sh
 
       - name: Link check
         uses: lycheeverse/lychee-action@v2
